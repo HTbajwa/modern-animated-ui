@@ -1,36 +1,41 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import {Link} from "react-router-dom"
 import React, { useRef, useState } from "react";
 
 const FullScreenNav = ({ open, setopen }) => {
   const stairsdiv = useRef(null);
-  const menuItems = [
-    {
-      heading: "Work",
-      description: "SEE Everything",
-      image1: "/Navbar/PJC_SiteK72_Thumbnail_640x290-640x290.jpg",
-      image2: "/Navbar/WS---K72.ca---MenuThumbnail-640x290.jpg",
-    },
-    {
-      heading: "Agency",
-      description: "Know us",
-      image1: "/Navbar/MEL_640X290-640x290.jpg",
-      image2: "/Navbar/blank_copie_2-640x290.jpg",
-    },
-    {
-      heading: "Contact",
-      description: "Send us a fax",
-      image1: "/Navbar/MEL_640X290-640x290.jpg",
-      image2: "/Navbar/ier.com-16107673482102220.gif",
-    },
-    {
-      heading: "Blog",
-      description: "Read Article",
-      image1:
-        "/Navbar/50ff59cc0550df5b36543807a58db98c52e01a22274a317eafbfa5266941579b-640x290.png",
-      image2: "/Navbar/ier.com-16107673482102220.gif",
-    },
-  ];
+ const menuItems = [
+  {
+    heading: "Work",
+    description: "SEE Everything",
+    path: "/projects",
+    image1: "/Navbar/PJC_SiteK72_Thumbnail_640x290-640x290.jpg",
+    image2: "/Navbar/WS---K72.ca---MenuThumbnail-640x290.jpg",
+  },
+  {
+    heading: "Agence",
+    description: "Know us",
+    path: "/agence",
+    image1: "/Navbar/MEL_640X290-640x290.jpg",
+    image2: "/Navbar/blank_copie_2-640x290.jpg",
+  },
+  {
+    heading: "Contact",
+    description: "Send us a fax",
+    path: "/contact",
+    image1: "/Navbar/MEL_640X290-640x290.jpg",
+    image2: "/Navbar/ier.com-16107673482102220.gif",
+  },
+  {
+    heading: "Blog",
+    description: "Read Article",
+    path: "/blog",
+    image1: "/Navbar/50ff59cc0550df5b36543807a58db98c52e01a22274a317eafbfa5266941579b-640x290.png",
+    image2: "/Navbar/ier.com-16107673482102220.gif",
+  },
+];
+
 
   function gaspAnimation() {
     const tl = gsap.timeline();
@@ -155,12 +160,16 @@ const FullScreenNav = ({ open, setopen }) => {
                   className="alllink origin-top border-y-1 border-white"
                 >
                   <div className="link relative font-[font2] text-5xl md:text-[8vw] uppercase text-center leading-[0.8] md:pt-4 pt-3 ">
-                    <h1>{elem.heading}</h1>
+                
+    <h1>{elem.heading}</h1>
+  
 
                     <div className="absolute moveLink  cursor-pointer  transition-all opacity-0 top-0 flex bg-[#D3FD50]  text-black">
                       <div className="flex moveX  items-center">
                         <h2 className="whitespace-nowrap font-[font1] text-5xl md:text-[8vw] uppercase text-center md:leading-[0.8] pt-1 md:pt-4 ">
-                          {elem.description}
+                           <Link to={elem.path} onClick={() => setopen(false)}>
+    {elem.description}
+  </Link>
                         </h2>
                         <img
                           className="md:h-20 md:w-56 h-10 w-36 shrink-0 rounded-full"
@@ -169,7 +178,9 @@ const FullScreenNav = ({ open, setopen }) => {
                         />
 
                       <h2 className="whitespace-nowrap font-[font1] text-5xl md:text-[8vw] uppercase text-center md:leading-[0.8] pt-1 md:pt-4 ">
-                          {elem.description}
+                            <Link to={elem.path} onClick={() => setopen(false)}>
+    {elem.description}
+  </Link>
                         </h2>
                         <img
                           className="md:h-20 md:w-56 h-10 w-36 shrink-0 rounded-full"
@@ -179,7 +190,9 @@ const FullScreenNav = ({ open, setopen }) => {
                       </div>
                       <div className="flex moveX  items-center">
                         <h2 className="whitespace-nowrap font-[font1] text-5xl md:text-[8vw] uppercase text-center md:leading-[0.8] pt-1 md:pt-4 ">
-                          {elem.description}
+                          <Link to={elem.path} onClick={() => setopen(false)}>
+    {elem.description}
+  </Link>
                         </h2>
                         <img
                           className="md:h-20 md:w-56 h-10 w-36 shrink-0 rounded-full"
@@ -188,7 +201,9 @@ const FullScreenNav = ({ open, setopen }) => {
                         />
 
                       <h2 className="whitespace-nowrap font-[font1] text-5xl md:text-[8vw] uppercase text-center md:leading-[0.8] pt-1 md:pt-4 ">
-                          {elem.description}
+                            <Link to={elem.path} onClick={() => setopen(false)}>
+    {elem.description}
+  </Link>
                         </h2>
                         <img
                           className="md:h-20 md:w-56 h-10 w-36 shrink-0 rounded-full"
