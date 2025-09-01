@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@font-face{
+  font-family: font1;
+  src: url("/FONTS/Lausanne-300.woff2");
+}
+@font-face{
+  font-family: font2;
+  src: url("/FONTS/Lausanne-500.woff2");
+}
+body{
+  overflow-x: hidden ;
+}
+.moveX{
+animation-name: moveAnimation;
+animation-duration: 10s;
+animation-timing-function: linear;
+animation-iteration-count: infinite;
+ 
+
+}
+
+
+.moveLink{
+    opacity: 0;
+    transition: all ease 0.3s;
+    
+
+}
+
+.link:hover .moveLink{
+    opacity: 1;
+   
+
+}
+
+@keyframes moveAnimation{
+  from{
+transform: translateX(0);
+  }
+
+  to{
+transform: translateX(-50%);
+  }
+}
+
+::-webkit-scrollbar{
+  
+  
+  height: 2px;
+  width: 8px;
+}
+::-webkit-scrollbar-thumb{
+  background-color: #D3FD50;
+  border-radius: 10px;
+}
